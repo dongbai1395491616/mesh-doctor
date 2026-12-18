@@ -11,7 +11,15 @@
 
 `mesh-doctor` (`mdoc`) is a zero-dependency Go diagnostic and orchestration toolkit built for real-world **multi-cloud + Homelab + WSL2** overlay networks (Tailscale & WireGuard). It ships as a single static binary with both a themed **ANSI CLI** and an embedded **Soft-White Alabaster Web Dashboard** (with one-click Dark Mode and ZH/EN toggle).
 
-## ✨ Key Capabilities
+<p align="center">
+  <img src="./docs/assets/dashboard-hero.svg" alt="mesh-doctor Soft-White Web Dashboard Hero Preview" width="100%" />
+</p>
+
+## ✨ Architecture & Key Capabilities
+
+<p align="center">
+  <img src="./docs/assets/architecture.svg" alt="mesh-doctor Architecture Overview" width="100%" />
+</p>
 
 1. **Full-Mesh Topology Audit (Direct vs DERP Matrix)**: Aggregates `tailscale status --json` (including WSL2 Windows `tailscale.exe` interop), `netcheck`, `tailscale ping`, and `wg show all dump` into Direct ratio, P50/P95 RTT, NAT profile, and visual latency heatbars.
 2. **Authenticated Private DERP Deployment & Live RFC 5389 STUN/TLS Verifier**: Generates `--verify-clients` `docker-compose.yml` (mounted to local `tailscaled.sock`), Tailscale ACL `derpMap` JSON, and firewall commands; deploys via SSH and verifies both HTTPS `/generate_204` and UDP STUN (`XOR-MAPPED-ADDRESS`) in pure Go.
@@ -19,6 +27,10 @@
 4. **Accurate Offline Root-Cause Classifier**: Triangulates control-plane status, local ARP neighbor cache, LAN reachability, and SSH banner probes to distinguish `HOST_POWERED_OFF`, `WSL_ASLEEP_OR_SSHD_DOWN`, `WAN_DOWN_LAN_ALIVE`, `PROXY_FAKEIP_HIJACK`, and `DEGRADED_DERP`.
 
 ## 🚀 Quick Start
+
+<p align="center">
+  <img src="./docs/assets/cli-doctor-demo.svg" alt="mesh-doctor CLI Terminal Output Preview" width="100%" />
+</p>
 
 ```bash
 # Install via Go (or download prebuilt static binaries from GitHub Releases)

@@ -17,19 +17,17 @@
 
 `mesh-doctor`（短命令 `mdoc`）用 **纯 Go 标准库零依赖** 把这三大排障闭环打包成一个 ~5 MB 静态单文件，同时提供 **彩色 ANSI 终端视图** 与 **柔和浅色系（Soft Alabaster，支持一键切暗色 & 中英双语）内嵌 Web Dashboard**。
 
+<p align="center">
+  <img src="./docs/assets/dashboard-hero.svg" alt="mesh-doctor Soft-White Web Dashboard Hero Preview" width="100%" />
+</p>
+
 ---
 
 ## ✨ 核心能力全景
 
-```mermaid
-flowchart LR
-    A["Tailscale / WireGuard / WSL2 / ARP"] --> B["mesh-doctor (零依赖 Go 单文件)"]
-    B --> C["1. Direct vs DERP 全链路拓扑矩阵"]
-    B --> D["2. 私有鉴权 DERP 容器编排 + RFC 5389 STUN 验通"]
-    B --> E["3. Fake-IP (198.18/15) · TUN 100.64/10 · MTU 黑洞诊断与修复"]
-    B --> F["4. 节点离线精准定性 (关机 / WSL2 休眠 / 外网断内网活)"]
-    C & D & E & F --> G["🖥️ Soft-White Web Dashboard + ANSI 终端视图"]
-```
+<p align="center">
+  <img src="./docs/assets/architecture.svg" alt="mesh-doctor Architecture Overview" width="100%" />
+</p>
 
 1. **全链路拓扑体检（Direct vs DERP 矩阵）**
    - 自动采集 `tailscale status --json`（在 WSL2 中自动兼容 Windows 宿主机 `tailscale.exe` 互操作！）、`tailscale netcheck`、`tailscale ping` 与 `wg show all dump`；
@@ -66,6 +64,10 @@ go install github.com/dongbai1395491616/mesh-doctor/cmd/mesh-doctor@latest
 ```
 
 ### 2. 终端一键体检（支持 `--demo` 无依赖即时体验）
+
+<p align="center">
+  <img src="./docs/assets/cli-doctor-demo.svg" alt="mesh-doctor CLI Terminal Output Preview" width="100%" />
+</p>
 
 ```bash
 # 无需安装 Tailscale/WireGuard，直接预览多云 + Homelab + WSL2 完整诊断效果

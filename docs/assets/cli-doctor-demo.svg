@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580" role="img" aria-label="mesh-doctor CLI Terminal Output Preview">
+  <defs>
+    <filter id="shC" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="580" rx="18" fill="#F6F7F9"/>
+  <rect x="0.5" y="0.5" width="1119" height="579" rx="18" fill="none" stroke="#E4E7EE"/>
+
+  <g filter="url(#shC)"><rect x="28" y="24" width="1064" height="532" rx="14" fill="#FFFFFF" stroke="#E4E7EE"/></g>
+  <path d="M 28 38 Q 28 24 42 24 L 1078 24 Q 1092 24 1092 38 L 1092 64 L 28 64 Z" fill="#F1F4F8"/>
+  <line x1="28" y1="64" x2="1092" y2="64" stroke="#E4E7EE"/>
+  <circle cx="52" cy="44" r="5.5" fill="#F87171"/>
+  <circle cx="70" cy="44" r="5.5" fill="#FBBF24"/>
+  <circle cx="88" cy="44" r="5.5" fill="#34D399"/>
+  <text x="112" y="48" class="mono" font-size="12.5" font-weight="600" fill="#334155">$ mesh-doctor doctor --demo --theme light --lang zh</text>
+  <rect x="974" y="33" width="100" height="22" rx="11" fill="#EFF6FF"/>
+  <text x="1024" y="48" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#2563EB">ANSI CLI TUI</text>
+
+  <rect x="48" y="80" width="1024" height="66" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="64" y="103" class="sans" font-size="13.5" font-weight="700" fill="#2563EB">mesh-doctor [DEMO] · 全球异构组网与代理防冲突体检报告</text>
+  <text x="64" y="124" class="mono" font-size="12" fill="#0F172A">综合健康分: </text>
+  <text x="150" y="124" class="mono" font-size="12" font-weight="700" fill="#DC2626">12/100 [D]</text>
+  <text x="234" y="124" class="mono" font-size="12" fill="#475569"> |  直连率: </text>
+  <text x="316" y="124" class="mono" font-size="12" font-weight="700" fill="#2563EB">80.0%</text>
+  <text x="362" y="124" class="mono" font-size="12" fill="#475569"> |  延迟 P50/P95: 11.4 / 318.6 ms  |  冲突告警: </text>
+  <text x="720" y="124" class="mono" font-size="12" font-weight="700" fill="#DC2626">4</text>
+  <text x="744" y="124" class="mono" font-size="11.5" fill="#64748B"> |  Preferred DERP: CN-SH (901)</text>
+
+  <text x="48" y="172" class="sans" font-size="13" font-weight="700" fill="#2563EB">▸ 1. 全链路拓扑矩阵（Direct 直连 vs DERP 中继）</text>
+  <rect x="48" y="182" width="1024" height="148" rx="9" fill="#F8FAFC" stroke="#E4E7EE"/>
+  <text x="64" y="202" class="mono" font-size="11" font-weight="700" fill="#64748B">PEER                   PROVIDER    MESH IP          PATH                        RTT        HEATBAR</text>
+  <line x1="60" y1="210" x2="1058" y2="210" stroke="#E4E7EE"/>
+
+  <text x="64" y="229" class="mono" font-size="11.5" fill="#0F172A">singapore-edge-ssh     tailscale   100.64.0.89</text>
+  <text x="424" y="229" class="mono" font-size="11.5" font-weight="700" fill="#DC2626">FAKE-IP (198.18.x.x)</text>
+  <text x="650" y="229" class="mono" font-size="11.5" fill="#64748B"> 92.4ms</text>
+  <rect x="734" y="220" width="160" height="9" rx="4.5" fill="#E2E8F0"/>
+  <rect x="734" y="220" width="52" height="9" rx="4.5" fill="#DC2626"/>
+  <text x="908" y="229" class="mono" font-size="10.5" font-weight="700" fill="#DC2626">HIJACKED</text>
+
+  <text x="64" y="253" class="mono" font-size="11.5" fill="#0F172A">tokyo-gpu-a100         tailscale   100.64.0.45</text>
+  <text x="424" y="253" class="mono" font-size="11.5" font-weight="700" fill="#D97706">DERP(sfo)</text>
+  <text x="650" y="253" class="mono" font-size="11.5" font-weight="700" fill="#D97706">318.6ms</text>
+  <rect x="734" y="244" width="160" height="9" rx="4.5" fill="#E2E8F0"/>
+  <rect x="734" y="244" width="152" height="9" rx="4.5" fill="#D97706"/>
+  <text x="908" y="253" class="mono" font-size="10.5" font-weight="700" fill="#D97706">RELAYED</text>
+
+  <text x="64" y="277" class="mono" font-size="11.5" fill="#0F172A">frankfurt-wg-gw        wireguard   10.200.0.1</text>
+  <text x="424" y="277" class="mono" font-size="11.5" font-weight="700" fill="#059669">DIRECT 198.51.100.14:51820</text>
+  <text x="650" y="277" class="mono" font-size="11.5" fill="#0F172A">164.2ms</text>
+  <rect x="734" y="268" width="160" height="9" rx="4.5" fill="#E2E8F0"/>
+  <rect x="734" y="268" width="84" height="9" rx="4.5" fill="#059669"/>
+  <text x="908" y="277" class="mono" font-size="10.5" font-weight="700" fill="#059669">DIRECT</text>
+
+  <text x="64" y="301" class="mono" font-size="11.5" fill="#0F172A">shanghai-ecs-derp      tailscale   100.64.0.21</text>
+  <text x="424" y="301" class="mono" font-size="11.5" font-weight="700" fill="#059669">DIRECT 118.25.0.21:41641</text>
+  <text x="650" y="301" class="mono" font-size="11.5" font-weight="700" fill="#059669"> 11.4ms</text>
+  <rect x="734" y="292" width="160" height="9" rx="4.5" fill="#E2E8F0"/>
+  <rect x="734" y="292" width="16" height="9" rx="4.5" fill="#059669"/>
+  <text x="908" y="301" class="mono" font-size="10.5" font-weight="700" fill="#059669">EXCELLENT</text>
+
+  <text x="64" y="321" class="mono" font-size="11.5" fill="#0F172A">homelab-pve-nas        tailscale   100.64.0.12</text>
+  <text x="424" y="321" class="mono" font-size="11.5" font-weight="700" fill="#059669">DIRECT 192.168.1.10:41641</text>
+  <text x="650" y="321" class="mono" font-size="11.5" font-weight="700" fill="#059669">  1.8ms</text>
+  <rect x="734" y="312" width="160" height="9" rx="4.5" fill="#E2E8F0"/>
+  <rect x="734" y="312" width="10" height="9" rx="4.5" fill="#059669"/>
+  <text x="908" y="321" class="mono" font-size="10.5" font-weight="700" fill="#059669">LAN DIRECT</text>
+
+  <text x="48" y="356" class="sans" font-size="13" font-weight="700" fill="#2563EB">▸ 2. 代理与 MTU 冲突告警</text>
+  <rect x="48" y="366" width="496" height="170" rx="9" fill="#F8FAFC" stroke="#E4E7EE"/>
+  <text x="62" y="390" class="mono" font-size="11" font-weight="700" fill="#DC2626">[CNF001 CRITICAL]</text>
+  <text x="192" y="390" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Fake-IP (198.18.0.47) 劫持 *.ts.net</text>
+  <text x="62" y="408" class="mono" font-size="10.5" fill="#64748B">  → SSH: Connection closed by 198.18.0.47 port 22</text>
+
+  <text x="62" y="434" class="mono" font-size="11" font-weight="700" fill="#DC2626">[CNF002 CRITICAL]</text>
+  <text x="192" y="434" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Mihomo TUN 抢占 100.64.0.0/10 路由</text>
+  <text x="62" y="452" class="mono" font-size="10.5" fill="#64748B">  → 0.0.0.0/1 dev Meta (add route-exclude-address)</text>
+
+  <text x="62" y="478" class="mono" font-size="11" font-weight="700" fill="#D97706">[CNF004 WARNING] </text>
+  <text x="192" y="478" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">MTU 分片黑洞 (eth0 1500 → 1360)</text>
+  <text x="62" y="496" class="mono" font-size="10.5" fill="#64748B">  → sudo ip link set dev eth0 mtu 1360</text>
+  <text x="62" y="522" class="mono" font-size="10.5" font-weight="600" fill="#2563EB">Tip: 运行 mesh-doctor conflict --fixes 输出完整修复代码</text>
+
+  <text x="562" y="356" class="sans" font-size="13" font-weight="700" fill="#2563EB">▸ 3. 节点离线精准定性（4 类死因一目了然）</text>
+  <rect x="562" y="366" width="510" height="170" rx="9" fill="#F8FAFC" stroke="#E4E7EE"/>
+
+  <rect x="576" y="380" width="166" height="20" rx="6" fill="#FFFBEB"/>
+  <text x="659" y="394" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#D97706">WSL_ASLEEP_OR_SSHD_DOWN</text>
+  <text x="752" y="394" class="mono" font-size="11" font-weight="600" fill="#0F172A">lab-win11-wsl2</text>
+  <text x="868" y="394" class="sans" font-size="11" fill="#475569">宿主机活 · WSL2 休眠</text>
+
+  <rect x="576" y="416" width="166" height="20" rx="6" fill="#FFFBEB"/>
+  <text x="659" y="430" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#D97706">WAN_DOWN_LAN_ALIVE</text>
+  <text x="752" y="430" class="mono" font-size="11" font-weight="600" fill="#0F172A">gpu-rig-dorm</text>
+  <text x="868" y="430" class="sans" font-size="11" fill="#475569">外网断 · ARP 内网活</text>
+
+  <rect x="576" y="452" width="166" height="20" rx="6" fill="#FEF2F2"/>
+  <text x="659" y="466" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#DC2626">HOST_POWERED_OFF</text>
+  <text x="752" y="466" class="mono" font-size="11" font-weight="600" fill="#0F172A">backup-pi4-rack</text>
+  <text x="868" y="466" class="sans" font-size="11" fill="#475569">全链路无响应 · 已关机</text>
+
+  <rect x="576" y="488" width="166" height="20" rx="6" fill="#FEF2F2"/>
+  <text x="659" y="502" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#DC2626">PROXY_FAKEIP_HIJACK</text>
+  <text x="752" y="502" class="mono" font-size="11" font-weight="600" fill="#0F172A">singapore-ssh</text>
+  <text x="868" y="502" class="sans" font-size="11" fill="#475569">被 198.18.0.47 劫持</text>
+</svg>
