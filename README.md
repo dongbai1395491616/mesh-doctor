@@ -19,16 +19,6 @@
 
 ---
 
-## 🖼️ Soft-White Web Dashboard 效果图
-
-> 默认采用 **Soft Alabaster 柔和浅色主题**（右上角支持一键切换 Dark 暗色模式与中/英双语），执行 `mesh-doctor serve --demo` 即可本地开箱体验完整面板：
-
-<p align="center">
-  <img src="./docs/assets/dashboard-preview.jpg" alt="mesh-doctor Soft-White Web Dashboard Preview" width="960" />
-</p>
-
----
-
 ## ✨ 核心能力全景
 
 ```mermaid

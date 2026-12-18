@@ -11,14 +11,6 @@
 
 `mesh-doctor` (`mdoc`) is a zero-dependency Go diagnostic and orchestration toolkit built for real-world **multi-cloud + Homelab + WSL2** overlay networks (Tailscale & WireGuard). It ships as a single static binary with both a themed **ANSI CLI** and an embedded **Soft-White Alabaster Web Dashboard** (with one-click Dark Mode and ZH/EN toggle).
 
-## 🖼️ Soft-White Web Dashboard Preview
-
-> Crisp **Soft Alabaster Light Theme** by default (with one-click Dark Mode and ZH/EN language toggle). Run `mesh-doctor serve --demo` to explore locally:
-
-<p align="center">
-  <img src="./docs/assets/dashboard-preview.jpg" alt="mesh-doctor Soft-White Web Dashboard Preview" width="960" />
-</p>
-
 ## ✨ Key Capabilities
 
 1. **Full-Mesh Topology Audit (Direct vs DERP Matrix)**: Aggregates `tailscale status --json` (including WSL2 Windows `tailscale.exe` interop), `netcheck`, `tailscale ping`, and `wg show all dump` into Direct ratio, P50/P95 RTT, NAT profile, and visual latency heatbars.
