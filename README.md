@@ -10,10 +10,10 @@
 
 **简体中文** | [English](./README_EN.md)
 
-> 跨国内外多云（Aliyun / AWS / Hetzner）+ 实验室 / Homelab + WSL2 组网时，90% 的时间都耗在三类真痛点上：
-> **① 节点悄悄退化到跨洋公共 DERP（600ms）却浑然不知**；
-> **② 开了本地代理 Fake-IP / TUN 后 SSH 莫名 `Connection closed by 198.18.x.x` 或 `git push` MTU 黑洞卡死**；
-> **③ 节点连不上时分不清到底是宿主机关机、WSL2 自动休眠 `sshd` 停摆，还是外网断但内网活。**
+聚焦多云（Aliyun / AWS / Hetzner）、实验室 / Homelab 与 WSL2 跨地域组网的三类常见排障场景：
+- **链路退化**：定位走跨洋公共 DERP 中继的高延迟节点，并编排验通私有鉴权 DERP；
+- **代理与路由冲突**：排查本地代理 Fake-IP（`198.18.x.x`）劫持 SSH、TUN 抢占 `100.64.0.0/10` 与 Path MTU 分片黑洞；
+- **离线根因定性**：区分宿主机关机、WSL2 休眠 / `sshd` 停摆与外网断但局域网存活。
 
 `mesh-doctor`（短命令 `mdoc`）用 **纯 Go 标准库零依赖** 把这三大排障闭环打包成一个 ~5 MB 静态单文件，同时提供 **彩色 ANSI 终端视图** 与 **柔和浅色系（Soft Alabaster，支持一键切暗色 & 中英双语）内嵌 Web Dashboard**。
 
@@ -31,7 +31,7 @@
 
 1. **全链路拓扑体检（Direct vs DERP 矩阵）**
    - 自动采集 `tailscale status --json`（在 WSL2 中自动兼容 Windows 宿主机 `tailscale.exe` 互操作！）、`tailscale netcheck`、`tailscale ping` 与 `wg show all dump`；
-   - 一键输出直连率、P50/P95 延迟、NAT 穿透状态与延迟热力条，瞬间揪出退化到跨洋中继（`DERP(sfo)` 等）的节点。
+   - 一键输出直连率、P50/P95 延迟、NAT 穿透状态与延迟热力条，快速定位退化到跨洋中继（`DERP(sfo)` 等）的节点。
 2. **私有鉴权 DERP 一键编排 & 纯 Go STUN/TLS 验通**
    - `mesh-doctor derp init` 一键生成挂载 `/var/run/tailscale/tailscaled.sock` 强制启用 `--verify-clients`（防公网白嫖）的 `docker-compose.yml`、Tailscale ACL `derpMap` JSON（自动识别公网 IP 自签模式 vs 域名 ACME 模式）及 UFW/firewalld 放行命令；
    - `mesh-doctor derp deploy --ssh user@host` 通过 SSH 一键下发拉起容器；
@@ -48,7 +48,7 @@
      - `PROXY_FAKEIP_HIJACK`（被代理 Fake-IP `198.18.x.x` 劫持）
      - `WSL_ASLEEP_OR_SSHD_DOWN`（宿主机在线，但 WSL2 自动休眠或 `sshd` 停摆）
      - `WAN_DOWN_LAN_ALIVE`（外网/控制面掉线，但局域网内节点活着）
-     - `HOST_POWERED_OFF`（宿主机关机或彻底断网）
+     - `HOST_POWERED_OFF`（宿主机关机或断网）
 
 ---
 
