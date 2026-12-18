@@ -1,0 +1,120 @@
+name: CI, Anti-Slop Gate & Multi-Platform Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-and-guard:
+    name: Go ${{ matrix.go-version }} (fmt + vet + race test + build)
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        go-version: ["1.23", "1.24"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go ${{ matrix.go-version }}
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+          cache: false
+
+      - name: Verify gofmt formatting
+        run: |
+          UNFORMATTED=$(gofmt -l .)
+          if [ -n "${UNFORMATTED}" ]; then
+            echo "Unformatted Go files:"
+            echo "${UNFORMATTED}"
+            exit 1
+          fi
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Run Go test suite with race detector
+        run: go test -race -v ./...
+
+      - name: Build static binaries & smoke-test --demo
+        run: |
+          CGO_ENABLED=0 go build -ldflags "-s -w" -o bin/mesh-doctor ./cmd/mesh-doctor
+          CGO_ENABLED=0 go build -ldflags "-s -w" -o bin/mdoc ./cmd/mdoc
+          ./bin/mesh-doctor doctor --demo --theme mono --lang en
+
+      - name: Agent Slop Guard Quality Gate (100/100 S+)
+        if: matrix.go-version == '1.24'
+        uses: dongbai1395491616/agent-slop-guard@v1.0.0
+        with:
+          lang: "en"
+          roast: "true"
+          fail-on: "low"
+          max-slop-score: "0"
+
+  release:
+    name: Cross-Compile Static Binaries & Publish GitHub Release
+    needs: test-and-guard
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go 1.24
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: false
+
+      - name: Build multi-platform static archives
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          LDFLAGS="-s -w -X github.com/dongbai1395491616/mesh-doctor/internal/version.Version=${VERSION}"
+          mkdir -p dist
+
+          for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64; do
+            GOOS="${target%/*}"
+            GOARCH="${target#*/}"
+            EXT=""
+            if [ "${GOOS}" = "windows" ]; then
+              EXT=".exe"
+            fi
+            STAGE="dist/stage_${GOOS}_${GOARCH}"
+            mkdir -p "${STAGE}"
+            CGO_ENABLED=0 GOOS="${GOOS}" GOARCH="${GOARCH}" \
+              go build -ldflags "${LDFLAGS}" -o "${STAGE}/mesh-doctor${EXT}" ./cmd/mesh-doctor
+            cp README.md LICENSE "${STAGE}/"
+
+            ARCHIVE="mesh-doctor_${TAG}_${GOOS}_${GOARCH}"
+            if [ "${GOOS}" = "windows" ]; then
+              (cd "${STAGE}" && zip -q "../${ARCHIVE}.zip" "mesh-doctor${EXT}" README.md LICENSE)
+            else
+              tar -C "${STAGE}" -czf "dist/${ARCHIVE}.tar.gz" "mesh-doctor${EXT}" README.md LICENSE
+            fi
+            rm -rf "${STAGE}"
+          done
+
+          (cd dist && sha256sum *.tar.gz *.zip > SHA256SUMS.txt)
+          ls -lh dist/
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/*.tar.gz \
+            dist/*.zip \
+            dist/SHA256SUMS.txt \
+            --title "${GITHUB_REF_NAME} — Tailscale / WireGuard Mesh Diagnostics, Proxy Conflict Fixer & Private DERP Suite" \
+            --generate-notes

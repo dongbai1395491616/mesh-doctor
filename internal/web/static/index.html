@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mesh-doctor — Mesh Topology, Proxy Conflict & DERP Diagnostics</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M8.5 12h2l1.5-3 2 6 1.5-3H17"/>
+          </svg>
+        </span>
+        <span class="brand-title">mesh-doctor</span>
+        <span class="pill pill-neutral" id="modeBadge">LIVE</span>
+        <span class="muted small mono" id="updatedAt">--</span>
+      </div>
+      <nav class="nav-actions">
+        <a class="nav-link" href="#topology" data-i18n="nav_topology">拓扑体检</a>
+        <a class="nav-link" href="#matrix" data-i18n="nav_matrix">节点矩阵</a>
+        <a class="nav-link" href="#conflicts" data-i18n="nav_conflicts">代理冲突</a>
+        <a class="nav-link" href="#derp" data-i18n="nav_derp">私有 DERP</a>
+        <button class="btn btn-soft" id="btnRefresh" data-i18n="btn_refresh">刷新探测</button>
+        <button class="btn btn-ghost" id="btnLang">EN</button>
+        <button class="btn btn-ghost" id="btnTheme" title="Toggle Light / Dark">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Key Health Metrics">
+      <article class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label" data-i18n="kpi_health">综合健康分</span>
+          <span class="pill pill-ok" id="kpiGrade">--</span>
+        </div>
+        <div class="kpi-score-row">
+          <svg class="ring" viewBox="0 0 44 44">
+            <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+            <circle class="ring-fg" id="scoreRing" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1"></circle>
+          </svg>
+          <div>
+            <div class="kpi-value mono" id="kpiScore">--</div>
+            <div class="kpi-sub" id="kpiSelf">--</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label" data-i18n="kpi_direct">直连率 (Direct)</span>
+          <span class="pill pill-brand" id="kpiPeerCount">0 peers</span>
+        </div>
+        <div class="kpi-value mono" id="kpiDirectPct">--%</div>
+        <div class="kpi-chips" id="kpiPathChips"></div>
+      </article>
+
+      <article class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label" data-i18n="kpi_latency">延迟 P50 / P95</span>
+          <span class="pill pill-neutral" id="kpiPrefDerp">DERP --</span>
+        </div>
+        <div class="kpi-value mono" id="kpiLatency">-- ms</div>
+        <div class="kpi-sub mono" id="kpiNatSummary">UDP: -- | IPv6: --</div>
+      </article>
+
+      <article class="card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label" data-i18n="kpi_conflicts">代理与路由冲突</span>
+          <span class="pill pill-warn" id="kpiMtuBadge">MTU --</span>
+        </div>
+        <div class="kpi-value mono" id="kpiConflictCount">0</div>
+        <div class="kpi-sub" id="kpiProxyEnv">--</div>
+      </article>
+    </section>
+
+    <section class="hero-grid" id="topology">
+      <article class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2 data-i18n="sec_topology">全链路组网拓扑（点击节点查看离线定性）</h2>
+            <p class="muted small" data-i18n="sec_topology_sub">绿实线为 UDP 直连，琥珀虚线为 DERP 中继，红虚线为代理劫持或离线节点</p>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><i class="dot dot-ok"></i><span data-i18n="leg_direct">直连</span></span>
+            <span class="legend-item"><i class="dot dot-warn"></i><span data-i18n="leg_derp">DERP 中继</span></span>
+            <span class="legend-item"><i class="dot dot-crit"></i><span data-i18n="leg_err">离线/劫持</span></span>
+          </div>
+        </div>
+        <div class="topo-wrap">
+          <svg id="topoSvg" viewBox="0 0 720 400" role="img" aria-label="Mesh Topology Map"></svg>
+        </div>
+        <div class="inspector" id="nodeInspector">
+          <div class="muted small" data-i18n="inspector_hint">点击上方任意节点查看控制面、ARP、SSH Banner 与根因定性详情。</div>
+        </div>
+      </article>
+
+      <article class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2 data-i18n="sec_derp_ladder">DERP 中继延迟天梯 & NAT 穿透</h2>
+            <p class="muted small" data-i18n="sec_derp_ladder_sub">优先选择低延迟近源私有 DERP（Region 900+）</p>
+          </div>
+        </div>
+        <div class="derp-ladder" id="derpLadder"></div>
+        <div class="nat-box" id="natGrid"></div>
+      </article>
+    </section>
+
+    <section class="card panel" id="matrix">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="sec_matrix">Direct vs DERP 矩阵 & 离线精准定性</h2>
+          <p class="muted small" data-i18n="sec_matrix_sub">融合 Tailscale / WireGuard 控制面、局域网 ARP 探针与 SSH 握手特征</p>
+        </div>
+        <div class="filter-bar" id="filterBar">
+          <button class="chip active" data-filter="all" data-i18n="flt_all">全部</button>
+          <button class="chip" data-filter="direct" data-i18n="flt_direct">直连</button>
+          <button class="chip" data-filter="derp" data-i18n="flt_derp">DERP 中继</button>
+          <button class="chip" data-filter="attention" data-i18n="flt_attn">异常 / 离线</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_node">节点</th>
+              <th data-i18n="th_ip">组网 / 内网 IP</th>
+              <th data-i18n="th_path">链路路径</th>
+              <th data-i18n="th_rtt">延迟热力条</th>
+              <th data-i18n="th_diagnosis">精准定性与修复建议</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="two-col" id="conflicts">
+      <article class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2 data-i18n="sec_conflicts">WSL2 / 本地代理防打架诊断</h2>
+            <p class="muted small" data-i18n="sec_conflicts_sub">检测 Fake-IP (198.18/15)、TUN 抢占 100.64/10、MagicDNS 与 MTU 黑洞</p>
+          </div>
+        </div>
+        <div class="mtu-bar-card" id="mtuCard"></div>
+        <div class="issue-list" id="issueList"></div>
+      </article>
+
+      <article class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2 data-i18n="sec_fixes">一键复制修复方案</h2>
+            <p class="muted small" data-i18n="sec_fixes_sub">Mihomo / Clash Meta · sing-box · WSL2 · MTU 钳制</p>
+          </div>
+          <button class="btn btn-soft" id="btnCopyFix" data-i18n="btn_copy">复制代码</button>
+        </div>
+        <div class="tab-bar" id="fixTabs"></div>
+        <div class="fix-caption small muted" id="fixCaption"></div>
+        <pre class="code-box mono" id="fixCode"></pre>
+      </article>
+    </section>
+
+    <section class="card panel" id="derp">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="sec_derp_builder">私有鉴权 DERP 容器编排 & 实时验通</h2>
+          <p class="muted small" data-i18n="sec_derp_builder_sub">生成防白嫖 --verify-clients 的 docker-compose.yml + Tailscale ACL，并执行 HTTPS + RFC 5389 UDP STUN 探测</p>
+        </div>
+      </div>
+      <div class="derp-grid">
+        <form class="derp-form" id="derpForm">
+          <div class="form-row">
+            <label>
+              <span data-i18n="lbl_host">公网 IP 或域名</span>
+              <input type="text" id="derpHost" value="118.25.0.21" required />
+            </label>
+            <label>
+              <span>Region ID (900-999)</span>
+              <input type="number" id="derpRegionId" value="901" min="900" max="999" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              <span>Region Code</span>
+              <input type="text" id="derpRegionCode" value="cn-sh" />
+            </label>
+            <label>
+              <span>Region Name</span>
+              <input type="text" id="derpRegionName" value="CN-Shanghai Private DERP" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              <span>HTTPS Port (TCP)</span>
+              <input type="number" id="derpPort" value="8443" min="1" max="65535" />
+            </label>
+            <label>
+              <span>STUN Port (UDP)</span>
+              <input type="number" id="derpStunPort" value="3478" min="1" max="65535" />
+            </label>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="derpVerifyClients" checked />
+            <span data-i18n="lbl_verify_clients">启用 --verify-clients 客户端鉴权（仅允许本 Tailnet 节点使用，防白嫖）</span>
+          </label>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" data-i18n="btn_gen_derp">生成部署方案</button>
+            <button type="button" class="btn btn-soft" id="btnVerifyDerp" data-i18n="btn_verify_derp">实时验通 (TLS + STUN)</button>
+          </div>
+          <div class="verify-box" id="derpVerifyBox"></div>
+        </form>
+
+        <div class="derp-output">
+          <div class="panel-head compact">
+            <div class="tab-bar" id="derpTabs">
+              <button class="chip active" data-derp-tab="compose">docker-compose.yml</button>
+              <button class="chip" data-derp-tab="acl">Tailscale ACL JSON</button>
+              <button class="chip" data-derp-tab="fw">Firewall</button>
+            </div>
+            <button class="btn btn-soft" id="btnCopyDerp" data-i18n="btn_copy">复制代码</button>
+          </div>
+          <pre class="code-box mono" id="derpCode"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

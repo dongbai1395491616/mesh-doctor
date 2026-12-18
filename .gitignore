@@ -1,0 +1,9 @@
+/mesh-doctor
+/mdoc
+/bin/
+/dist/
+*.exe
+*.out
+coverage.txt
+.DS_Store
+Thumbs.db

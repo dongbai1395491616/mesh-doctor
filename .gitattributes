@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.go linguist-detectable=true
+internal/web/static/* linguist-vendored=false
