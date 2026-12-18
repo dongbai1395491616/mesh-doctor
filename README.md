@@ -63,7 +63,11 @@
 go install github.com/dongbai1395491616/mesh-doctor/cmd/mesh-doctor@latest
 ```
 
-### 2. 终端一键体检（支持 `--demo` 无依赖即时体验）
+### 2. 终端一键体检（真实终端录屏 · 支持 `--demo` 无依赖即时体验）
+
+<p align="center">
+  <img src="./docs/assets/demo-terminal.gif" alt="mesh-doctor 真实终端录屏" width="100%" />
+</p>
 
 <p align="center">
   <img src="./docs/assets/cli-doctor-demo.svg" alt="mesh-doctor CLI Terminal Output Preview" width="100%" />
@@ -104,6 +108,11 @@ mesh-doctor serve --addr 127.0.0.1:8787 --ping
 ## 🛡️ 工程质量与自举门禁
 
 本仓库在每次 CI 中除执行 `gofmt`、`go vet` 与 `go test -race` 外，还接入了 [`dongbai1395491616/agent-slop-guard@v1.0.0`](https://github.com/dongbai1395491616/agent-slop-guard) 作为确定性代码质量门禁，确保全仓持续保持 **`100/100 (S+)`**。
+
+## 📋 变更日志与贡献
+
+- 版本演进与修复记录详见 [CHANGELOG.md](./CHANGELOG.md)
+- 提 Issue / PR 前请参考 [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ## 📄 开源协议
 

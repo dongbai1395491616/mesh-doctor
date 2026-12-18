@@ -66,7 +66,7 @@ func FindCGNATRouteConflict(routes []RouteEntry) (string, bool) {
 				return r.Device, true
 			}
 		}
-		if (r.Dest == "0.0.0.0/1" || r.Dest == "128.0.0.0/1") && isProxyTunInterface(r.Device) {
+		if (r.Dest == "0.0.0.0/1" || r.Dest == "128.0.0.0/1" || r.Dest == "default") && isProxyTunInterface(r.Device) {
 			suspiciousOwner = r.Device
 		}
 	}

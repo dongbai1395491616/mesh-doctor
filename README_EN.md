@@ -26,6 +26,12 @@
 3. **WSL2 / Local Proxy (Fake-IP & TUN) Conflict Audit + Auto-Fix Snippets**: Pinpoints Fake-IP (`198.18.0.0/15`) SSH/DNS hijacking, TUN adapters stealing `100.64.0.0/10`, broken WSL2 MagicDNS, and DF-bit binary-search Path MTU blackholes — with copy-ready snippets for **Mihomo / Clash Meta, sing-box, WSL2, and Linux/Windows MTU clamping**.
 4. **Accurate Offline Root-Cause Classifier**: Triangulates control-plane status, local ARP neighbor cache, LAN reachability, and SSH banner probes to distinguish `HOST_POWERED_OFF`, `WSL_ASLEEP_OR_SSHD_DOWN`, `WAN_DOWN_LAN_ALIVE`, `PROXY_FAKEIP_HIJACK`, and `DEGRADED_DERP`.
 
+## 🎬 Live Terminal Recording
+
+<p align="center">
+  <img src="./docs/assets/demo-terminal.gif" alt="mesh-doctor Live Terminal Demo" width="100%" />
+</p>
+
 ## 🚀 Quick Start
 
 <p align="center">
@@ -50,6 +56,11 @@ mesh-doctor conflict --mtu --fixes --lang en
 mesh-doctor derp init --host 118.25.0.21 --region-id 901 --code cn-sh
 mesh-doctor derp verify --host 118.25.0.21 --port 8443 --stun-port 3478 --insecure
 ```
+
+## 📋 Changelog & Contributing
+
+- Release history and fixes: [CHANGELOG.md](./CHANGELOG.md)
+- Contribution checklist: [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ## 📄 License
 

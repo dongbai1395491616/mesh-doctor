@@ -1,0 +1,23 @@
+name: Bug Report
+description: Report a diagnostic mismatch, WSL2/proxy detection issue, or DERP probe failure
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the unexpected diagnosis or error (please redact private IPs/hostnames).
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment & Proxy Stack
+      placeholder: "e.g. Windows 11 + WSL2 Ubuntu 22.04, Tailscale 1.76, Mihomo TUN Fake-IP"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Sanitized Command Output
+      render: shell
