@@ -7,3 +7,7 @@
 coverage.txt
 .DS_Store
 Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
