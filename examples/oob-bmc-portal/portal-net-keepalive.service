@@ -1,0 +1,8 @@
+[Unit]
+Description=Captive Portal Auto-Login & Keepalive
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/portal-srun-keepalive.py --config /etc/portal-net.env

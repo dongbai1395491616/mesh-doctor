@@ -9,7 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 - **TUN Default Route Detection (`CNF002`)**: Detect proxy TUN adapters installing `default dev <tun>` (common in sing-box / Mihomo `auto-route: true` setups without split-default `0.0.0.0/1` routes) when `tailscale0` does not own `100.64.0.0/10`.
 
 ### Added
-- Sanitized bilingual field case study (`docs/cases/campus-oob-bmc-tailscale.md` & `.en.md`) and zero-dependency SRun4000 portal keepalive templates (`examples/campus-oob-bmc/`) documenting Raspberry Pi 5 + BMC/IPMI + Tailscale Subnet Router out-of-band power and network management behind campus captive portals.
+- Sanitized bilingual field case study (`docs/cases/oob-bmc-tailscale.md` & `.en.md`) and zero-dependency SRun4000 captive-portal keepalive templates (`examples/oob-bmc-portal/`) documenting Raspberry Pi 5 + BMC/IPMI + Tailscale Subnet Router out-of-band power and network management.
 - Unit tests for `internal/matrix` (percentiles, health scoring, sort priority), `internal/ui` (ANSI light/dark ZH/EN views), and expanded `internal/conflict` boundary tests (`198.18.0.0/15`, WSL2 MagicDNS, fix snippets).
 - Real PTY terminal recording (`docs/assets/demo-terminal.gif`) in READMEs, plus `CHANGELOG.md`, `CONTRIBUTING.md`, and GitHub Issue/PR templates.
 

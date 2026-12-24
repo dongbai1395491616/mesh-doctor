@@ -1,8 +1,0 @@
-[Unit]
-Description=Campus SRun4000 Portal Auto-Login & Keepalive
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=oneshot
-ExecStart=/usr/bin/python3 /usr/local/bin/campus-srun-keepalive.py --config /etc/campus-net.env

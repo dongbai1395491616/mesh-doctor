@@ -18,8 +18,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-DEFAULT_PORTAL = "https://portal.example.edu.cn"
-DEFAULT_CONFIG = "/etc/campus-net.env"
+DEFAULT_PORTAL = "https://portal.example.internal"
+DEFAULT_CONFIG = "/etc/portal-net.env"
 SRUN_ALPHA = "LVoJPiCN2R8G90yg+hmFHuacZ1OWMnrsSTXkYpUq/3dlbfKwv6xztjI7DeBE45QA"
 STD_ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
@@ -196,8 +196,8 @@ def do_login(portal, username, password, ac_id, ip, timeout, ssl_ctx):
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="SRun4000 campus portal auto-login and keepalive")
-    parser.add_argument("--config", default=DEFAULT_CONFIG, help="Env config file (default: /etc/campus-net.env)")
+    parser = argparse.ArgumentParser(description="SRun4000 captive-portal auto-login and keepalive")
+    parser.add_argument("--config", default=DEFAULT_CONFIG, help="Env config file (default: /etc/portal-net.env)")
     parser.add_argument("--status", action="store_true", help="Only check current online status")
     parser.add_argument("--force-login", action="store_true", help="Attempt login even if already online")
     parser.add_argument("--portal", help="Override portal base URL")

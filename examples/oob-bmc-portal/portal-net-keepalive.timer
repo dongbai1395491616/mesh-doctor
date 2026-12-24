@@ -1,0 +1,10 @@
+[Unit]
+Description=Run captive-portal keepalive every 60s
+
+[Timer]
+OnBootSec=15s
+OnUnitActiveSec=60s
+Unit=portal-net-keepalive.service
+
+[Install]
+WantedBy=timers.target
