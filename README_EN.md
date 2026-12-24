@@ -57,6 +57,10 @@ mesh-doctor derp init --host 118.25.0.21 --region-id 901 --code cn-sh
 mesh-doctor derp verify --host 118.25.0.21 --port 8443 --stun-port 3478 --insecure
 ```
 
+## 🧩 Field Case Studies
+
+- **[Campus Captive Portal + Enterprise Server OOB BMC/IPMI + Raspberry Pi 5 + Tailscale Subnet Router](./docs/cases/campus-oob-bmc-tailscale.en.md)**: Physically isolated point-to-point BMC management over a 3–5W Raspberry Pi 5 Tailscale Subnet Router for remote power control, HTML5 KVM, and real-world troubleshooting (`WAN_DOWN_LAN_ALIVE`, IPv6 RA flaps, Wi-Fi power-save, MagicDNS deadlock, Fake-IP hijack), with zero-dep templates in [`examples/campus-oob-bmc/`](./examples/campus-oob-bmc/).
+
 ## 📋 Changelog & Contributing
 
 - Release history and fixes: [CHANGELOG.md](./CHANGELOG.md)

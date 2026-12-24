@@ -105,6 +105,12 @@ mesh-doctor serve --addr 127.0.0.1:8787 --ping
 
 ---
 
+## 🧩 实战案例
+
+- **[校园网实验室服务器 + 树莓派 5 带外管理（BMC/IPMI）+ Tailscale 子网路由闭环](./docs/cases/campus-oob-bmc-tailscale.md)**：利用 3–5W 树莓派 5 物理直连企业级服务器独立 BMC 口并发布私有子网路由，解决校园网环境下关机远程上电、HTML5 KVM 应急、`WAN_DOWN_LAN_ALIVE` / IPv6 RA 闪断 / Wi-Fi 省电 / MagicDNS 死锁排障与按需零落盘认证（附零依赖 Python 3 保活模板 [`examples/campus-oob-bmc/`](./examples/campus-oob-bmc/)）。
+
+---
+
 ## 🛡️ 工程质量与自举门禁
 
 本仓库在每次 CI 中除执行 `gofmt`、`go vet` 与 `go test -race` 外，还接入了 [`dongbai1395491616/agent-slop-guard@v1.0.0`](https://github.com/dongbai1395491616/agent-slop-guard) 作为确定性代码质量门禁，确保全仓持续保持 **`100/100 (S+)`**。
